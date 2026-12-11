@@ -1,0 +1,182 @@
+/* ============================================
+   ШАХМАТНЫЙ ДОМ — общие стили сайта
+   Стиль: чёрно-белый минимализм
+   Цвета собраны вверху — меняй здесь
+   ============================================ */
+
+/* Базовые цвета (можешь менять — весь сайт перекрасится) */
+:root {
+  --black: #111111;      /* основной цвет: текст, кнопки */
+  --white: #ffffff;      /* фон страницы */
+  --gray: #f2f2f2;       /* светлый фон для блоков */
+  --text-muted: #555555; /* второстепенный текст */
+}
+
+/* Сброс отступов — чтобы всё ровно отображалось в разных браузерах */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Базовый шрифт и цвет текста для всего сайта */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+/* Контейнер — ограничивает ширину и центрирует контент */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============ ШАПКА ============ */
+.site-header {
+  border-bottom: 1px solid #e0e0e0;
+  padding: 18px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  color: var(--black);
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+/* ============ ГЛАВНЫЙ БЛОК (HERO) ============ */
+.hero {
+  padding: 90px 0;
+  text-align: center;
+  background: var(--white);
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: var(--text-muted);
+  max-width: 620px;
+  margin: 0 auto 28px;
+}
+
+/* Кнопка */
+.btn {
+  display: inline-block;
+  background: var(--black);
+  color: var(--white);
+  padding: 14px 30px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #333333;
+}
+
+/* ============ ОБЫЧНЫЕ СЕКЦИИ ============ */
+.section {
+  padding: 70px 0;
+}
+
+.section-gray {
+  background: var(--gray);
+}
+
+.section h2 {
+  font-size: 30px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+/* ============ КАРТОЧКИ ============ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.news-date {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* ============ ССЫЛКА «ВСЕ НОВОСТИ» ============ */
+.center {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.link {
+  color: var(--black);
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 1px solid var(--black);
+}
+
+/* ============ ПОДВАЛ ============ */
+.site-footer {
+  border-top: 1px solid #e0e0e0;
+  padding: 32px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ ============ */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 30px; }
+  .section h2 { font-size: 24px; }
+  .menu { gap: 12px; font-size: 14px; }
+}
