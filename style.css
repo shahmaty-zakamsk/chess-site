@@ -1,43 +1,58 @@
 /* ============================================
-   ШАХМАТНЫЙ ДОМ — общие стили сайта
-   Стиль: чёрно-белый минимализм
-   Цвета собраны вверху — меняй здесь
+   ШАХМАТЫ В ЗАКАМСКЕ — премиальный дизайн
+   Палитра: тёмно-зелёный + золото + кремовый
    ============================================ */
 
-/* Базовые цвета (можешь менять — весь сайт перекрасится) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap');
+
 :root {
-  --black: #111111;      /* основной цвет: текст, кнопки */
-  --white: #ffffff;      /* фон страницы */
-  --gray: #f2f2f2;       /* светлый фон для блоков */
-  --text-muted: #555555; /* второстепенный текст */
+  --dark: #1b2a27;
+  --dark-2: #14201e;
+  --gold: #c9a227;
+  --gold-light: #e0c05a;
+  --cream: #faf8f4;
+  --white: #ffffff;
+  --text: #2b2b2b;
+  --text-muted: #6b6b6b;
+  --border: #e8e2d8;
+  --shadow: 0 12px 32px rgba(20, 32, 30, 0.10);
+  --shadow-hover: 0 18px 44px rgba(20, 32, 30, 0.16);
+  --radius: 14px;
 }
 
-/* Сброс отступов — чтобы всё ровно отображалось в разных браузерах */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* Базовый шрифт и цвет текста для всего сайта */
+html { scroll-behavior: smooth; }
+
 body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  color: var(--black);
-  background: var(--white);
-  line-height: 1.6;
+  font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.65;
+  font-size: 16px;
 }
 
-/* Контейнер — ограничивает ширину и центрирует контент */
+h1, h2, h3, h4 {
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--dark);
+}
+
 .container {
-  max-width: 1100px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
-/* ============ ШАПКА ============ */
+/* ================= ШАПКА ================= */
 .site-header {
-  border-bottom: 1px solid #e0e0e0;
-  padding: 18px 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 12px rgba(20, 32, 30, 0.05);
 }
 
 .header-inner {
@@ -45,100 +60,190 @@ body {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
+  padding: 16px 0;
 }
 
 .logo {
+  font-family: "Montserrat", sans-serif;
   font-size: 22px;
-  font-weight: bold;
-  color: var(--black);
+  font-weight: 800;
+  color: var(--dark);
   text-decoration: none;
+  letter-spacing: -0.3px;
 }
+
+.logo::first-letter { color: var(--gold); }
 
 .menu {
   display: flex;
-  gap: 20px;
+  gap: 26px;
   flex-wrap: wrap;
 }
 
 .menu a {
-  color: var(--black);
+  color: var(--dark);
   text-decoration: none;
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 6px 0;
+  position: relative;
+  transition: color 0.2s;
 }
 
-.menu a:hover {
-  text-decoration: underline;
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.25s;
 }
 
-/* ============ ГЛАВНЫЙ БЛОК (HERO) ============ */
+.menu a:hover { color: var(--gold); }
+.menu a:hover::after { width: 100%; }
+
+/* ================= ГЛАВНЫЙ БЛОК (HERO) ================= */
 .hero {
-  padding: 90px 0;
+  background: linear-gradient(160deg, #ffffff 0%, var(--cream) 100%);
+  padding: 80px 0;
   text-align: center;
-  background: var(--white);
 }
 
 .hero h1 {
-  font-size: 42px;
-  margin-bottom: 16px;
-  letter-spacing: -0.5px;
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
 }
 
 .hero-subtitle {
-  font-size: 18px;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
   color: var(--text-muted);
-  max-width: 620px;
-  margin: 0 auto 28px;
+  max-width: 680px;
+  margin: 0 auto 32px;
 }
 
-/* Кнопка */
+/* Hero для главной — с фоновым фото */
+.hero--home {
+  position: relative;
+  text-align: left;
+  padding: 110px 0;
+  color: var(--white);
+  background-image:
+    linear-gradient(90deg, rgba(20, 32, 30, 0.88) 0%, rgba(20, 32, 30, 0.55) 55%, rgba(20, 32, 30, 0.25) 100%),
+    url('https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.hero--home h1 {
+  color: var(--white);
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  max-width: 720px;
+}
+
+.hero--home .hero-subtitle {
+  color: #e9e4d8;
+  margin-left: 0;
+  max-width: 560px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(201, 162, 39, 0.18);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* ================= КНОПКИ ================= */
 .btn {
   display: inline-block;
-  background: var(--black);
-  color: var(--white);
-  padding: 14px 30px;
-  border-radius: 4px;
+  background: var(--gold);
+  color: var(--dark);
+  padding: 14px 32px;
+  border-radius: 10px;
   text-decoration: none;
   font-size: 16px;
-  transition: background 0.2s;
+  font-weight: 700;
+  font-family: "Montserrat", sans-serif;
+  transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+  box-shadow: 0 8px 22px rgba(201, 162, 39, 0.35);
+  border: 2px solid transparent;
 }
 
 .btn:hover {
-  background: #333333;
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(201, 162, 39, 0.45);
 }
 
-/* ============ ОБЫЧНЫЕ СЕКЦИИ ============ */
-.section {
-  padding: 70px 0;
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: none;
 }
 
-.section-gray {
-  background: var(--gray);
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--white);
+  color: var(--white);
+  box-shadow: none;
 }
+
+/* ================= СЕКЦИИ ================= */
+.section { padding: 80px 0; }
+
+.section-gray { background: var(--white); }
 
 .section h2 {
-  font-size: 30px;
-  margin-bottom: 32px;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
   text-align: center;
+  margin-bottom: 44px;
+  letter-spacing: -0.5px;
 }
 
-/* ============ КАРТОЧКИ ============ */
+/* ================= КАРТОЧКИ ================= */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
+  gap: 26px;
 }
 
 .card {
   background: var(--white);
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
 }
 
 .card h3 {
   font-size: 19px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  color: var(--dark);
 }
 
 .card p {
@@ -146,37 +251,91 @@ body {
   font-size: 15px;
 }
 
+/* ================= НОВОСТИ ================= */
 .news-date {
   font-size: 13px;
-  color: var(--text-muted);
-  margin-bottom: 6px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
-/* ============ ССЫЛКА «ВСЕ НОВОСТИ» ============ */
-.center {
-  text-align: center;
-  margin-top: 32px;
-}
+/* ================= ССЫЛКИ ================= */
+.center { text-align: center; margin-top: 36px; }
 
 .link {
-  color: var(--black);
-  font-weight: bold;
+  color: var(--dark);
+  font-weight: 700;
   text-decoration: none;
-  border-bottom: 1px solid var(--black);
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 2px;
+  transition: color 0.2s;
 }
 
-/* ============ ПОДВАЛ ============ */
-.site-footer {
-  border-top: 1px solid #e0e0e0;
-  padding: 32px 0;
+.link:hover { color: var(--gold); }
+
+/* ================= ПРЕИМУЩЕСТВА (главная) ================= */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 26px; }
+
+.feature {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px 26px;
   text-align: center;
-  color: var(--text-muted);
+  box-shadow: var(--shadow);
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.feature:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+
+.feature-icon {
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.feature h3 { font-size: 18px; margin-bottom: 10px; }
+.feature p { color: var(--text-muted); font-size: 15px; }
+
+/* ================= ПРИЗЫВ (CTA) ================= */
+.cta {
+  background: var(--dark);
+  color: var(--white);
+  text-align: center;
+  padding: 80px 0;
+}
+
+.cta h2 { color: var(--white); margin-bottom: 16px; }
+.cta p { color: #cfc9bb; max-width: 620px; margin: 0 auto 30px; font-size: 17px; }
+
+/* ================= ПОДВАЛ ================= */
+.site-footer {
+  background: var(--dark-2);
+  color: #b9b3a6;
+  padding: 48px 0 36px;
+  text-align: center;
   font-size: 14px;
 }
 
-/* ============ МОБИЛЬНАЯ ВЕРСИЯ ============ */
-@media (max-width: 600px) {
-  .hero h1 { font-size: 30px; }
-  .section h2 { font-size: 24px; }
-  .menu { gap: 12px; font-size: 14px; }
+.site-footer p { margin: 6px 0; }
+
+.site-footer a {
+  color: var(--gold-light);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-footer a:hover { text-decoration: underline; }
+
+/* ================= АДАПТИВ ================= */
+@media (max-width: 700px) {
+  .hero { padding: 56px 0; }
+  .hero--home { padding: 80px 0; }
+  .menu { gap: 16px; }
+  .menu a { font-size: 14px; }
+  .section { padding: 56px 0; }
+  .card { padding: 22px; }
 }
